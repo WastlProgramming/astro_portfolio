@@ -10,6 +10,7 @@ interface Props {
 
 const { title, description = 'Portfolio of Bastian Bichler — Software & AI Engineer' } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
+const canonical = new URL(Astro.url.pathname, 'https://bastian-bichler.dev').href;
 ---
 
 <!doctype html>
@@ -18,7 +19,8 @@ const lang = getLangFromUrl(Astro.url);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <title>{title} | Bastian Bichler</title>
+    <link rel="canonical" href={canonical} />
+    <title>{title} | Bastian Bichler — bastian-bichler.dev</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -132,4 +134,31 @@ const lang = getLangFromUrl(Astro.url);
     80%  { opacity: 0.12; }
     100% { opacity: 0;    transform: translateY(0px); }
   }
+
+  /* Scroll reveal */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  [data-reveal].in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
 </style>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+
+  document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+</script>
