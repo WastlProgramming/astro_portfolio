@@ -1,0 +1,61 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { getLangFromUrl } from '../i18n/utils';
+
+interface Props {
+  title: string;
+  date: Date;
+  tags?: string[];
+  excerpt: string;
+}
+
+const { title, date, tags = [], excerpt } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const formattedDate = date.toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={title} description={excerpt}>
+  <article class="max-w-3xl mx-auto px-6 py-16">
+    <header class="mb-10">
+      <div class="flex flex-wrap gap-2 mb-4">
+        {tags.map(tag => (
+          <span class="text-xs font-mono text-cyan-400 border border-cyan-400/30 rounded px-2 py-1">
+            #{tag}
+          </span>
+        ))}
+      </div>
+      <h1 class="text-3xl md:text-4xl font-mono font-bold text-white mb-4">{title}</h1>
+      <time class="text-sm text-[#555] font-mono">{formattedDate}</time>
+    </header>
+    <div class="blog-content">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .blog-content :global(h1),
+  .blog-content :global(h2),
+  .blog-content :global(h3) {
+    @apply font-mono font-bold text-white;
+  }
+  .blog-content :global(h1) { @apply text-3xl mt-10 mb-4; }
+  .blog-content :global(h2) { @apply text-2xl mt-10 mb-4; }
+  .blog-content :global(h3) { @apply text-xl mt-8 mb-3; }
+  .blog-content :global(p) { @apply text-[#ccc] leading-7 mb-4; }
+  .blog-content :global(a) { @apply text-cyan-400 hover:underline; }
+  .blog-content :global(strong) { @apply text-white font-semibold; }
+  .blog-content :global(code) { @apply font-mono text-cyan-300 bg-[#1a1a1a] rounded px-1.5 py-0.5 text-sm; }
+  .blog-content :global(pre) { @apply bg-[#1a1a1a] p-4 rounded-lg overflow-x-auto mb-6 border border-white/10; }
+  .blog-content :global(pre code) { @apply bg-transparent p-0; }
+  .blog-content :global(ul) { @apply list-disc list-inside space-y-2 mb-4 text-[#ccc]; }
+  .blog-content :global(ol) { @apply list-decimal list-inside space-y-2 mb-4 text-[#ccc]; }
+  .blog-content :global(li) { @apply leading-7; }
+  .blog-content :global(blockquote) { @apply border-l-4 border-cyan-400/40 pl-4 text-[#888] italic my-6; }
+  .blog-content :global(hr) { @apply border-white/10 my-8; }
+  .blog-content :global(img) { @apply rounded-lg max-w-full my-6; }
+</style>

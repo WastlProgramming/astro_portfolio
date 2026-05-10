@@ -1,0 +1,44 @@
+---
+import { useTranslations, getAlternateUrl, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  url: URL;
+}
+
+const { lang, url } = Astro.props;
+const t = useTranslations(lang);
+const alternateLang: Lang = lang === 'en' ? 'de' : 'en';
+const alternateUrl = getAlternateUrl(url, alternateLang);
+---
+
+<header class="sticky top-0 z-50 border-b border-white/5 bg-[#0d0d0d]/90 backdrop-blur-sm">
+  <nav class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a
+      href={`/${lang}/`}
+      class="font-mono font-bold text-cyan-400 text-lg hover:text-cyan-300 transition-colors"
+    >
+      bichl<span class="text-white">.</span>dev
+    </a>
+    <div class="flex items-center gap-6">
+      <a
+        href={`/${lang}/projects/`}
+        class="text-sm text-[#888] hover:text-white transition-colors font-mono"
+      >
+        {t('nav.projects')}
+      </a>
+      <a
+        href={`/${lang}/blog/`}
+        class="text-sm text-[#888] hover:text-white transition-colors font-mono"
+      >
+        {t('nav.blog')}
+      </a>
+      <a
+        href={alternateUrl}
+        class="text-xs font-mono border border-white/20 rounded px-2 py-1 text-[#666] hover:border-cyan-400/50 hover:text-cyan-400 transition-colors"
+      >
+        {alternateLang.toUpperCase()}
+      </a>
+    </div>
+  </nav>
+</header>

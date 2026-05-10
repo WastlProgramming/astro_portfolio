@@ -1,0 +1,40 @@
+---
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const skills = [
+  { category: 'Languages', items: ['TypeScript', 'Python', 'JavaScript', 'SQL'] },
+  { category: 'Frontend', items: ['React', 'Astro', 'TailwindCSS', 'HTML/CSS'] },
+  { category: 'Backend', items: ['Node.js', 'FastAPI', 'REST APIs', 'PostgreSQL'] },
+  { category: 'AI / ML', items: ['OpenAI API', 'LangChain', 'Prompt Engineering', 'Hugging Face'] },
+  { category: 'Tools', items: ['Git', 'Docker', 'VS Code', 'Linux'] },
+];
+---
+
+<section class="max-w-5xl mx-auto px-6 py-12 border-t border-white/5">
+  <h2 class="text-xl font-mono font-bold text-white mb-2">
+    <span class="text-cyan-400">&gt;</span> {t('home.skills')}
+  </h2>
+  <div class="w-12 h-px bg-cyan-400/30 mb-8"></div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {skills.map(group => (
+      <div class="border border-white/5 rounded-lg p-4 bg-[#111]">
+        <p class="text-xs font-mono text-cyan-400/60 uppercase tracking-widest mb-3">{group.category}</p>
+        <div class="flex flex-wrap gap-2">
+          {group.items.map(skill => (
+            <span class="text-xs font-mono text-[#999] bg-white/5 border border-white/8 rounded px-2.5 py-1 hover:border-cyan-400/30 hover:text-cyan-400/80 transition-colors">
+              {skill}
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

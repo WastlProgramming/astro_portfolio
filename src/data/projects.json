@@ -1,0 +1,32 @@
+[
+  {
+    "name": "AI Chat Assistant",
+    "description": {
+      "en": "A full-stack AI chat application with real-time streaming, built with React, TypeScript, and the OpenAI API. Features conversation history, markdown rendering, and custom system prompts.",
+      "de": "Eine Full-Stack KI-Chat-Anwendung mit Echtzeit-Streaming, gebaut mit React, TypeScript und der OpenAI API. Mit Gesprächshistorie, Markdown-Rendering und benutzerdefinierten System-Prompts."
+    },
+    "tags": ["React", "TypeScript", "OpenAI", "Node.js"],
+    "github": "https://github.com/BichlB",
+    "url": ""
+  },
+  {
+    "name": "Portfolio Website",
+    "description": {
+      "en": "This very portfolio — a multilingual (DE/EN) static site built with Astro v5, TailwindCSS, and TypeScript. Dark tech aesthetic with a focus on performance and clean design.",
+      "de": "Dieses Portfolio — eine mehrsprachige (DE/EN) statische Seite, gebaut mit Astro v5, TailwindCSS und TypeScript. Dunkle Tech-Ästhetik mit Fokus auf Performance und sauberem Design."
+    },
+    "tags": ["Astro", "TailwindCSS", "TypeScript"],
+    "github": "https://github.com/BichlB",
+    "url": ""
+  },
+  {
+    "name": "Task Automation Pipeline",
+    "description": {
+      "en": "A Python-based automation tool that uses ML models to classify and process tasks automatically. Integrates with popular APIs and features a simple web dashboard for monitoring.",
+      "de": "Ein Python-basiertes Automatisierungstool, das ML-Modelle zur automatischen Klassifizierung und Verarbeitung von Aufgaben nutzt. Mit API-Integrationen und einem einfachen Web-Dashboard zur Überwachung."
+    },
+    "tags": ["Python", "FastAPI", "ML", "Docker"],
+    "github": "https://github.com/BichlB",
+    "url": ""
+  }
+]

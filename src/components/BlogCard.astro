@@ -1,0 +1,37 @@
+---
+interface Props {
+  title: string;
+  date: Date;
+  excerpt: string;
+  slug: string;
+  lang: string;
+  tags?: string[];
+  readMoreLabel: string;
+}
+
+const { title, date, excerpt, slug, lang, tags = [], readMoreLabel } = Astro.props;
+const formattedDate = date.toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<article class="border border-white/10 rounded-lg p-6 bg-[#111] hover:border-cyan-400/40 transition-all hover:bg-[#141414] group flex flex-col">
+  <div class="flex flex-wrap gap-2 mb-3">
+    {tags.map(tag => (
+      <span class="text-xs font-mono text-cyan-400/50">#{tag}</span>
+    ))}
+  </div>
+  <h2 class="text-base font-mono font-semibold text-white mb-2 group-hover:text-cyan-400 transition-colors">
+    <a href={`/${lang}/blog/${slug}/`}>{title}</a>
+  </h2>
+  <time class="text-xs font-mono text-[#444] mb-3 block">{formattedDate}</time>
+  <p class="text-sm text-[#777] leading-relaxed mb-5 flex-1">{excerpt}</p>
+  <a
+    href={`/${lang}/blog/${slug}/`}
+    class="text-xs font-mono text-cyan-400/70 hover:text-cyan-400 transition-colors mt-auto"
+  >
+    {readMoreLabel} →
+  </a>
+</article>

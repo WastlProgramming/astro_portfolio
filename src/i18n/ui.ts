@@ -1,0 +1,53 @@
+export const languages = {
+  en: 'English',
+  de: 'Deutsch',
+};
+
+export const defaultLang = 'en' as const;
+
+export const ui = {
+  en: {
+    'nav.projects': 'Projects',
+    'nav.blog': 'Blog',
+    'hero.greeting': "Hi, I'm",
+    'hero.role': 'Software & AI Engineer',
+    'hero.bio': 'I build modern web applications and intelligent software. Passionate about AI, clean code, and turning ideas into products.',
+    'hero.github': 'GitHub',
+    'hero.instagram': 'Instagram',
+    'hero.linkedin': 'LinkedIn',
+    'hero.viewProjects': 'View Projects',
+    'projects.title': 'Projects',
+    'projects.github': 'GitHub',
+    'projects.live': 'Live Site',
+    'blog.title': 'Blog',
+    'blog.readMore': 'Read more',
+    'footer.rights': 'All rights reserved.',
+    'home.skills': 'Skills & Technologies',
+    'home.featuredProjects': 'Featured Projects',
+    'home.allProjects': 'View all projects →',
+    'home.career': 'Career',
+    'home.careerPresent': 'Present',
+  },
+  de: {
+    'nav.projects': 'Projekte',
+    'nav.blog': 'Blog',
+    'hero.greeting': 'Hi, ich bin',
+    'hero.role': 'Software & KI Entwickler',
+    'hero.bio': 'Ich entwickle moderne Webanwendungen und intelligente Software. Leidenschaftlich für KI, sauberen Code und die Umsetzung von Ideen in Produkte.',
+    'hero.github': 'GitHub',
+    'hero.instagram': 'Instagram',
+    'hero.linkedin': 'LinkedIn',
+    'hero.viewProjects': 'Projekte ansehen',
+    'projects.title': 'Projekte',
+    'projects.github': 'GitHub',
+    'projects.live': 'Live-Seite',
+    'blog.title': 'Blog',
+    'blog.readMore': 'Weiterlesen',
+    'footer.rights': 'Alle Rechte vorbehalten.',
+    'home.skills': 'Skills & Technologien',
+    'home.featuredProjects': 'Ausgewählte Projekte',
+    'home.allProjects': 'Alle Projekte ansehen →',
+    'home.career': 'Werdegang',
+    'home.careerPresent': 'Heute',
+  },
+} as const;
