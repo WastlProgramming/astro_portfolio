@@ -15,7 +15,7 @@ export async function getPosts(lang: Lang): Promise<PostItem[]> {
   return entries
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
     .map((entry) => ({
-      slug: entry.slug,
+      slug: entry.id,
       title: entry.data.title,
       date: entry.data.date,
       excerpt: entry.data.excerpt,
