@@ -1,61 +1,46 @@
 ---
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+import type { Project } from '../data/projects';
+
 interface Props {
-  name: string;
-  description: string;
-  tags?: string[];
-  github?: string;
-  url?: string;
-  githubLabel: string;
-  liveLabel: string;
+  project: Project;
+  lang: Lang;
 }
 
-const { name, description, tags, github, url, githubLabel, liveLabel } = Astro.props;
+const { project: p, lang } = Astro.props;
+const t = useTranslations(lang);
+const badgeLabels = { live: t('projects.badgeLive'), hobby: t('projects.badgeHobby'), dev: t('projects.badgeDev') };
+const badgeLabel = p.badge ? badgeLabels[p.badge] : '';
 ---
-
-<div class="border border-white/10 rounded-lg p-6 bg-[#111] hover:border-cyan-400/40 transition-all hover:bg-[#141414] group flex flex-col">
-  <div class="flex-1">
-    <h3 class="text-base font-mono font-semibold text-white mb-3 group-hover:text-cyan-400 transition-colors">
-      {name}
-    </h3>
-    <p class="text-sm text-[#777] mb-4 leading-relaxed">{description}</p>
-    {tags && tags.length > 0 && (
-      <div class="flex flex-wrap gap-1.5 mb-5">
-        {tags.map(tag => (
-          <span class="text-[10px] font-mono text-cyan-400/50 bg-cyan-400/5 border border-cyan-400/10 rounded px-2 py-0.5">
-            {tag}
-          </span>
-        ))}
-      </div>
-    )}
+<article class:list={['card', `t-${p.tone}`, { wide: p.wide }]} aria-labelledby={`p-${p.id}`}>
+  <div class="card-top">
+    {p.badge && <span class:list={['badge', p.badge]}><span class="dot" aria-hidden="true"></span>{badgeLabel}</span>}
+    <span class="meta">{p.meta[lang]}</span>
   </div>
-  <div class="flex gap-3 flex-wrap mt-auto">
-    {github && (
-      <a
-        href={github}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-xs font-mono text-cyan-400/80 hover:text-cyan-400 border border-cyan-400/20 hover:border-cyan-400/50 rounded px-3 py-1.5 transition-colors inline-flex items-center gap-1.5"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-        </svg>
-        {githubLabel}
-      </a>
-    )}
-    {url && (
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-xs font-mono text-[#666] hover:text-white border border-white/10 hover:border-white/30 rounded px-3 py-1.5 transition-colors inline-flex items-center gap-1.5"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
-          <polyline points="15 3 21 3 21 9"/>
-          <line x1="10" y1="14" x2="21" y2="3"/>
-        </svg>
-        {liveLabel}
-      </a>
-    )}
-  </div>
-</div>
+  <h3 id={`p-${p.id}`}>{p.name}</h3>
+  {p.task && <p class="desc"><strong>{t('projects.task')}</strong> {p.task[lang]}</p>}
+  {p.description && <p class="desc">{p.description[lang]}</p>}
+  {p.tags && p.tags.length > 0 && (
+    <ul class="tags" aria-label={t('stack.label')}>{p.tags.map((tag) => <li>{tag}</li>)}</ul>
+  )}
+  {(p.challenge || p.learning) && (
+    <dl class="cl">
+      {p.challenge && <div><dt>{t('projects.challenge')}</dt><dd>{p.challenge[lang]}</dd></div>}
+      {p.learning && <div><dt>{t('projects.learning')}</dt><dd>{p.learning[lang]}</dd></div>}
+    </dl>
+  )}
+  {(p.url || p.github || p.post) && (
+    <div class="card-foot">
+      {p.post && (
+        <a class="go" href={`/${lang}/blog/${p.post[lang]}/`}>{t('projects.post')} <span class="arr" aria-hidden="true"><Icon name="arrow" /></span></a>
+      )}
+      {p.url && (
+        <a class="go" href={p.url} target="_blank" rel="noopener">{t('projects.live')} <span class="arr" aria-hidden="true"><Icon name="ext" /></span></a>
+      )}
+      {p.github && (
+        <a class="go" href={p.github} target="_blank" rel="noopener"><Icon name="github" class="lead-ic" />{t('projects.source')} <span class="arr" aria-hidden="true"><Icon name="ext" /></span></a>
+      )}
+    </div>
+  )}
+</article>

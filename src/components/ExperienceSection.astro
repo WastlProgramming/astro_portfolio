@@ -1,0 +1,47 @@
+---
+import SectionHead from './SectionHead.astro';
+import Period from './Period.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+import { sections, sectionLabel } from '../data/site';
+import { career } from '../data/career';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const id = sections.experience.id[lang];
+const jobs = career.filter((c) => c.experience);
+---
+<section id={id} class="t-blue" aria-labelledby={`h-${id}`}>
+  <SectionHead icon="briefcase" label={sectionLabel('experience', lang)} title={t('experience.title')} headingId={`h-${id}`} />
+  {jobs.map((job) => (
+    <div class="xp">
+      <div>
+        <h3>{job.title[lang]}</h3>
+        <p class="org">{job.org}{job.location && `, ${job.location[lang]}`}</p>
+        {job.orgNote && <p class="org-note">{job.orgNote[lang]}</p>}
+        <p class="meta"><Period start={job.start} end={job.end} current={job.current} lang={lang} variant="card" /></p>
+      </div>
+      <div>
+        <ul class="bullets">
+          {job.experience!.tasks[lang].map((task) => <li>{task}</li>)}
+        </ul>
+        <ul class="tags" aria-label={t('stack.label')}>
+          {(job.tags ?? []).map((tag) => <li>{tag}</li>)}
+        </ul>
+        {job.experience!.contributions && (
+          <div class="contrib">
+            <h4 class="label">{t('experience.contributions')}</h4>
+            <dl class="cl">
+              {job.experience!.contributions.map((c) => (
+                <div><dt>{c.term[lang]}</dt><dd>{c.text[lang]}</dd></div>
+              ))}
+            </dl>
+          </div>
+        )}
+      </div>
+    </div>
+  ))}
+</section>

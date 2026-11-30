@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  icon: string;
+  title: string;
+  headingId: string;
+  label?: string;
+  /** 'h1' für eigenständige Seiten (Blog-Übersicht), sonst 'h2'. */
+  as?: 'h1' | 'h2';
+}
+const { icon, title, headingId, label, as: Tag = 'h2' } = Astro.props;
+---
+<div class="sec-head">
+  <span class="chip" aria-hidden="true"><Icon name={icon} /></span>
+  {label && <p class="label">{label}</p>}
+  <Tag id={headingId} class:list={[{ 'page-title': Tag === 'h1' }]}>{title}</Tag>
+</div>

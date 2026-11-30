@@ -1,16 +1,6 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import SkillsSection from '../components/SkillsSection.astro';
-import FeaturedProjects from '../components/FeaturedProjects.astro';
-import CareerTimeline from '../components/CareerTimeline.astro';
-import ContactSection from '../components/ContactSection.astro';
+// "/" zeigt wie bisher die englische Startseite (defaultLang).
+import HomePage from '../components/HomePage.astro';
+import { defaultLang } from '../i18n/ui';
 ---
-
-<BaseLayout title="Home" description="Portfolio of Bastian Bichler — Software & AI Engineer">
-  <Hero lang="en" />
-  <SkillsSection lang="en" />
-  <FeaturedProjects lang="en" />
-  <CareerTimeline lang="en" />
-  <ContactSection lang="en" />
-</BaseLayout>
+<HomePage lang={defaultLang} />

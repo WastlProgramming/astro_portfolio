@@ -1,0 +1,28 @@
+---
+import { useTranslations, formatMonthName, formatMonthNumeric, type Lang } from '../i18n/utils';
+
+interface Props {
+  /** 'YYYY-MM' */
+  start?: string;
+  end?: string;
+  current?: boolean;
+  lang: Lang;
+  /** 'card': "Sept 2024 bis Mai 2026 · beendet", 'timeline': "09/2024 bis 05/2026" */
+  variant: 'card' | 'timeline';
+}
+
+const { start, end, current = false, lang, variant } = Astro.props;
+const t = useTranslations(lang);
+const card = variant === 'card';
+const fmt = (ym: string) => (card ? formatMonthName(ym, lang) : formatMonthNumeric(ym));
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+// Satzanfang in der Karte groß, in der Timeline klein wie in der Vorlage.
+const word = (s: string) => (card ? capitalize(s) : s);
+---
+{current && start && (
+  <Fragment>{word(t('date.since'))}{' '}<time datetime={start}>{fmt(start)}</time>{card && ` · ${t('date.current')}`}</Fragment>
+)}
+{current && !start && word(t('date.current'))}
+{!current && start && end && (
+  <Fragment><time datetime={start}>{fmt(start)}</time>{' '}{t('date.to')}{' '}<time datetime={end}>{fmt(end)}</time>{card && ` · ${t('date.ended')}`}</Fragment>
+)}

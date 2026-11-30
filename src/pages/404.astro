@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { defaultLang } from '../i18n/ui';
+---
+<BaseLayout lang={defaultLang} title="Page not found · Seite nicht gefunden" noindex>
+  <div class="notfound t-blue">
+    <p class="label code">404</p>
+    <h1 class="page-title">Page not found</h1>
+    <p class="intro">This page does not exist or has moved.</p>
+    <p class="intro" lang="de">Diese Seite gibt es nicht oder sie ist umgezogen.</p>
+    <div class="actions">
+      <a class="btn primary" href="/en/">Home (English) <Icon name="arrow" class="arr-ic" /></a>
+      <a class="btn secondary" href="/de/" lang="de" hreflang="de">Startseite (Deutsch)</a>
+    </div>
+  </div>
+</BaseLayout>

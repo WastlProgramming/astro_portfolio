@@ -1,5 +1,8 @@
 ---
+import SectionHead from './SectionHead.astro';
+import Icon from './Icon.astro';
 import { useTranslations, type Lang } from '../i18n/utils';
+import { site, sections, sectionLabel, contactEmail } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -7,167 +10,45 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-
-const formspreeId = import.meta.env.PUBLIC_FORMSPREE_ID ?? '';
-const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL ?? 'bichlerbastian@gmail.com';
-
-const subjects = [
-  t('contact.subjectCollaboration'),
-  t('contact.subjectJob'),
-  t('contact.subjectInfo'),
-  t('contact.subjectOther'),
-];
+const id = sections.contact.id[lang];
+const email = contactEmail();
 ---
-
-<section class="max-w-5xl mx-auto px-6 py-12 border-t border-white/5" data-reveal>
-  <h2 class="text-xl font-mono font-bold text-white mb-2">
-    <span class="text-cyan-400">&gt;</span> {t('home.contact')}
-  </h2>
-  <div class="w-12 h-px bg-cyan-400/30 mb-8"></div>
-
-  <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
-    <!-- Left: info -->
-    <div class="lg:col-span-2 flex flex-col gap-6">
-      <p class="text-sm text-[#777] leading-relaxed">{t('contact.intro')}</p>
-
-      <div class="space-y-3">
-        <a href={`mailto:${contactEmail}`}
-          class="flex items-center gap-3 text-xs font-mono text-[#555] hover:text-cyan-400 transition-colors group">
-          <span class="w-8 h-8 rounded border border-white/8 bg-white/3 flex items-center justify-center group-hover:border-cyan-400/30 transition-colors flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-              <polyline points="22,6 12,13 2,6"/>
-            </svg>
-          </span>
-          {contactEmail}
-        </a>
-        <a href="https://www.linkedin.com/in/bastian-bichler/" target="_blank" rel="noopener noreferrer"
-          class="flex items-center gap-3 text-xs font-mono text-[#555] hover:text-blue-400 transition-colors group">
-          <span class="w-8 h-8 rounded border border-white/8 bg-white/3 flex items-center justify-center group-hover:border-blue-400/30 transition-colors flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-          </span>
-          linkedin.com/in/bastian-bichler
-        </a>
-        <a href="https://github.com/WastlProgramming" target="_blank" rel="noopener noreferrer"
-          class="flex items-center gap-3 text-xs font-mono text-[#555] hover:text-cyan-400 transition-colors group">
-          <span class="w-8 h-8 rounded border border-white/8 bg-white/3 flex items-center justify-center group-hover:border-cyan-400/30 transition-colors flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-            </svg>
-          </span>
-          github.com/WastlProgramming
-        </a>
+<section id={id} class="t-blue" aria-labelledby={`h-${id}`}>
+  <SectionHead icon="mail" label={sectionLabel('contact', lang)} title={t('contact.title')} headingId={`h-${id}`} />
+  <div class="contact">
+    <div>
+      <div class="aud t-blue">
+        <h3>{t('contact.recruiterTitle')}</h3>
+        <p>{t('contact.recruiterText')}</p>
+      </div>
+      <div class="aud t-amber">
+        <h3>{t('contact.projectTitle')}</h3>
+        <p>{t('contact.projectText')}</p>
       </div>
     </div>
-
-    <!-- Right: form -->
-    <div class="lg:col-span-3">
-      <!-- Formspree success / error banners -->
-      <div data-fs-success class="hidden mb-4 text-xs font-mono text-cyan-400 border border-cyan-400/20 bg-cyan-400/5 rounded px-4 py-3">
-        ✓ {lang === 'de' ? 'Nachricht gesendet! Ich melde mich bald.' : "Message sent! I'll get back to you soon."}
+    <div>
+      <div class="mailbox t-blue">
+        <p class="meta mlabel"><span class="fi" aria-hidden="true"><Icon name="mail" /></span>{t('contact.email')}</p>
+        <span class="mailaddr" id="mail-text">{email}</span>
+        <div class="mailrow">
+          <button
+            class="btn primary"
+            type="button"
+            id="copy-mail"
+            data-label-copy={t('contact.copy')}
+            data-label-copied={t('contact.copied')}
+            data-msg-ok={t('contact.copyOk')}
+            data-msg-fail={t('contact.copyFail')}
+          ><Icon name="copy" /><span class="btn-label">{t('contact.copy')}</span></button>
+          <a class="btn secondary" href={`mailto:${email}`}><Icon name="mail" />{t('contact.openMail')}</a>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
       </div>
-      <div data-fs-error class="hidden mb-4 text-xs font-mono text-red-400 border border-red-400/20 bg-red-400/5 rounded px-4 py-3">
-        {lang === 'de' ? 'Fehler beim Senden. Bitte versuche es erneut.' : 'Something went wrong. Please try again.'}
-      </div>
-
-      <form id="contact-form" class="space-y-4" novalidate data-formspree-id={formspreeId}>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-mono text-[#555] mb-1.5" for="contact-name">
-              {t('contact.name')}
-            </label>
-            <input
-              id="contact-name"
-              type="text"
-              name="name"
-              required
-              placeholder={t('contact.namePlaceholder')}
-              data-fs-field
-              class="w-full bg-[#111] border border-white/8 rounded px-3 py-2.5 text-sm text-white font-mono placeholder-[#333] focus:outline-none focus:border-cyan-400/40 transition-colors aria-[invalid=true]:border-red-400/40"
-            />
-            <span data-fs-error="name" class="text-[10px] font-mono text-red-400 mt-1 block"></span>
-          </div>
-          <div>
-            <label class="block text-xs font-mono text-[#555] mb-1.5" for="contact-email">
-              {t('contact.email')}
-            </label>
-            <input
-              id="contact-email"
-              type="email"
-              name="email"
-              required
-              placeholder={t('contact.emailPlaceholder')}
-              data-fs-field
-              class="w-full bg-[#111] border border-white/8 rounded px-3 py-2.5 text-sm text-white font-mono placeholder-[#333] focus:outline-none focus:border-cyan-400/40 transition-colors aria-[invalid=true]:border-red-400/40"
-            />
-            <span data-fs-error="email" class="text-[10px] font-mono text-red-400 mt-1 block"></span>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-mono text-[#555] mb-1.5">{t('contact.subject')}</label>
-          <div class="flex flex-wrap gap-2">
-            {subjects.map((subject, i) => (
-              <label class="subject-option cursor-pointer">
-                <input type="radio" name="subject" value={subject} class="sr-only" checked={i === 0} />
-                <span class="text-xs font-mono border border-white/10 text-[#555] rounded-full px-3 py-1.5 transition-all hover:border-cyan-400/30 hover:text-[#aaa] block select-none subject-label">
-                  {subject}
-                </span>
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-mono text-[#555] mb-1.5" for="contact-message">
-            {t('contact.message')}
-          </label>
-          <textarea
-            id="contact-message"
-            name="message"
-            required
-            rows="5"
-            placeholder={t('contact.messagePlaceholder')}
-            data-fs-field
-            class="w-full bg-[#111] border border-white/8 rounded px-3 py-2.5 text-sm text-white font-mono placeholder-[#333] focus:outline-none focus:border-cyan-400/40 transition-colors resize-none aria-[invalid=true]:border-red-400/40"
-          ></textarea>
-          <span data-fs-error="message" class="text-[10px] font-mono text-red-400 mt-1 block"></span>
-        </div>
-
-        <button
-          type="submit"
-          data-fs-submit-btn
-          class="inline-flex items-center gap-2 border border-cyan-400/50 text-cyan-400 font-mono text-sm px-6 py-2.5 rounded hover:bg-cyan-400/10 transition-all hover:border-cyan-400 disabled:opacity-40 disabled:cursor-not-allowed"
-        >
-          <svg class="send-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="22" y1="2" x2="11" y2="13"/>
-            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-          </svg>
-          <span>{t('contact.send')}</span>
-        </button>
-      </form>
+      <ul class="links t-blue">
+        {site.links.map((l) => (
+          <li><a href={l.href} target="_blank" rel="noopener"><span class="fi" aria-hidden="true"><Icon name={l.icon} /></span><span class="k">{l.key}</span><span class="val">{l.value}</span><span class="arr" aria-hidden="true"><Icon name="ext" class="sm" /></span></a></li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
-
-<style>
-  input[type="radio"]:checked + .subject-label {
-    border-color: rgba(34, 211, 238, 0.5);
-    color: rgb(34, 211, 238);
-    background-color: rgba(34, 211, 238, 0.05);
-  }
-  [data-fs-success]:not(.hidden),
-  [data-fs-error]:not(.hidden) {
-    display: block;
-  }
-</style>
-
-<script>
-  import { initForm } from '@formspree/ajax';
-
-  const form = document.getElementById('contact-form');
-  const formId = form?.dataset.formspreeId ?? '';
-  if (formId) initForm({ formElement: '#contact-form', formId });
-</script>

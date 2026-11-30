@@ -1,0 +1,22 @@
+---
+import SectionHead from './SectionHead.astro';
+import ProjectCard from './ProjectCard.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+import { sections, sectionLabel } from '../data/site';
+import { projects } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const id = sections.projects.id[lang];
+---
+<section id={id} class="t-blue" aria-labelledby={`h-${id}`}>
+  <SectionHead icon="code" label={sectionLabel('projects', lang)} title={t('projects.title')} headingId={`h-${id}`} />
+  <p class="intro">{t('projects.intro')}</p>
+  <div class="grid2">
+    {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+  </div>
+</section>
