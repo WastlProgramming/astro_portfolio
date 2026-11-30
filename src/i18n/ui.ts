@@ -4,7 +4,7 @@ export const ui = {
   de: {
     'meta.homeTitle': 'Bastian Bichler | Software- & KI-Entwickler aus Niederbayern',
     'meta.description':
-      'Bastian Bichler, Software- und KI-Entwickler aus Niederbayern. Aktuell Fullstack-Entwickler bei sfm-it GmbH (C#/.NET, DevExpress XAF), zuvor Webentwicklung mit TypeScript, Vue und React. Projekte, Erfahrung, Werdegang und Kontakt.',
+      'Bastian Bichler, Software- und KI-Entwickler aus Niederbayern. Aktuell Software-Entwickler bei sfm-it GmbH (C#/.NET, DevExpress XAF), zuvor Webentwicklung mit TypeScript, Vue und React. Projekte, Erfahrung, Werdegang und Kontakt.',
     'a11y.skip': 'Zum Inhalt',
     'nav.label': 'Hauptnavigation',
     'nav.menu': 'Menü',
@@ -78,7 +78,7 @@ export const ui = {
   en: {
     'meta.homeTitle': 'Bastian Bichler | Software & AI developer from Lower Bavaria',
     'meta.description':
-      'Bastian Bichler, software and AI developer from Lower Bavaria, Germany. Currently full-stack developer at sfm-it GmbH (C#/.NET, DevExpress XAF), previously web development with TypeScript, Vue and React. Projects, experience, career and contact.',
+      'Bastian Bichler, software and AI developer from Lower Bavaria, Germany. Currently software developer at sfm-it GmbH (C#/.NET, DevExpress XAF), previously web development with TypeScript, Vue and React. Projects, experience, career and contact.',
     'a11y.skip': 'Skip to content',
     'nav.label': 'Main navigation',
     'nav.menu': 'Menu',

@@ -34,7 +34,7 @@ export const career: CareerEntry[] = [
     tone: 'blue',
     start: '2026-06',
     current: true,
-    title: { de: 'Fullstack-Entwickler', en: 'Full-stack developer' },
+    title: { de: 'Software-Entwickler', en: 'Software developer' },
     org: 'sfm-it GmbH',
     orgNote: { de: 'IT- und Cybersecurity-Unternehmen', en: 'IT and cybersecurity company' },
     location: { de: 'Deggendorf', en: 'Deggendorf' },
