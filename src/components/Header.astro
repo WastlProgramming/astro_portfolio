@@ -1,44 +1,42 @@
 ---
+import Icon from './Icon.astro';
 import { useTranslations, getAlternateUrl, type Lang } from '../i18n/utils';
+import { site, sections, sectionKeys } from '../data/site';
 
 interface Props {
   lang: Lang;
   url: URL;
+  /** Auf der Startseite reine Anker, sonst Links zur Startseite der Sprache. */
+  home?: boolean;
 }
 
-const { lang, url } = Astro.props;
+const { lang, url, home = false } = Astro.props;
 const t = useTranslations(lang);
 const alternateLang: Lang = lang === 'en' ? 'de' : 'en';
 const alternateUrl = getAlternateUrl(url, alternateLang);
+const base = home ? '' : `/${lang}/`;
+const themes = [
+  { mode: 'system', icon: 'monitor', title: t('theme.system'), short: t('theme.systemShort') },
+  { mode: 'light', icon: 'sun', title: t('theme.light'), short: t('theme.light') },
+  { mode: 'dark', icon: 'moon', title: t('theme.dark'), short: t('theme.dark') },
+];
 ---
-
-<header class="sticky top-0 z-50 border-b border-white/5 bg-[#0d0d0d]/90 backdrop-blur-sm">
-  <nav class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-    <a
-      href={`/${lang}/`}
-      class="font-mono font-bold text-cyan-400 text-lg hover:text-cyan-300 transition-colors"
-    >
-      bastian-bichler<span class="text-white">.</span>dev
-    </a>
-    <div class="flex items-center gap-6">
-      <a
-        href={`/${lang}/projects/`}
-        class="text-sm text-[#888] hover:text-white transition-colors font-mono"
-      >
-        {t('nav.projects')}
-      </a>
-      <a
-        href={`/${lang}/blog/`}
-        class="text-sm text-[#888] hover:text-white transition-colors font-mono"
-      >
-        {t('nav.blog')}
-      </a>
-      <a
-        href={alternateUrl}
-        class="text-xs font-mono border border-white/20 rounded px-2 py-1 text-[#666] hover:border-cyan-400/50 hover:text-cyan-400 transition-colors"
-      >
-        {alternateLang.toUpperCase()}
-      </a>
+<header class="site">
+  <div class="bar">
+    <a class="mark" href={home ? '#start' : base}><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span><span class="mark-name">{site.name}</span></a>
+    <button id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><Icon name="menu" /><span class="menu-label">{t('nav.menu')}</span></button>
+    <nav id="site-nav" aria-label={t('nav.label')}>
+      <ul>
+        {sectionKeys.map((key) => (
+          <li><a href={`${base}#${sections[key].id[lang]}`}>{sections[key].nav[lang]}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="lang" href={alternateUrl} hreflang={alternateLang} lang={alternateLang} aria-label={t('nav.switchLang')} title={t('nav.switchLang')}>{alternateLang.toUpperCase()}</a>
+    <div class="seg" role="group" aria-label={t('theme.label')}>
+      {themes.map((th) => (
+        <button type="button" data-theme-set={th.mode} aria-pressed={th.mode === 'system' ? 'true' : 'false'} title={th.title}><Icon name={th.icon} /><span class="sr">{th.short}</span></button>
+      ))}
     </div>
-  </nav>
+  </div>
 </header>

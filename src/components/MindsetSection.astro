@@ -1,0 +1,25 @@
+---
+import SectionHead from './SectionHead.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+import { sections, sectionLabel } from '../data/site';
+import { mindset } from '../data/mindset';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const id = sections.mindset.id[lang];
+---
+<section id={id} class="t-green" aria-labelledby={`h-${id}`}>
+  <SectionHead icon="sprout" label={sectionLabel('mindset', lang)} title={t('mindset.title')} headingId={`h-${id}`} />
+  <ol class="mind">
+    {mindset.map((item) => (
+      <li>
+        <h3>{item.title[lang]}</h3>
+        <p>{item.text[lang]}</p>
+      </li>
+    ))}
+  </ol>
+</section>

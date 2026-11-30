@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import ExperienceSection from './ExperienceSection.astro';
+import ProjectsSection from './ProjectsSection.astro';
+import SkillsSection from './SkillsSection.astro';
+import CareerTimeline from './CareerTimeline.astro';
+import MindsetSection from './MindsetSection.astro';
+import BlogSection from './BlogSection.astro';
+import ContactSection from './ContactSection.astro';
+import type { Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+<BaseLayout lang={lang} home>
+  <Hero lang={lang} />
+  <ExperienceSection lang={lang} />
+  <ProjectsSection lang={lang} />
+  <SkillsSection lang={lang} />
+  <CareerTimeline lang={lang} />
+  <MindsetSection lang={lang} />
+  <BlogSection lang={lang} />
+  <ContactSection lang={lang} />
+</BaseLayout>

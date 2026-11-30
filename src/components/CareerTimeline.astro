@@ -1,5 +1,9 @@
 ---
+import SectionHead from './SectionHead.astro';
+import Period from './Period.astro';
 import { useTranslations, type Lang } from '../i18n/utils';
+import { sections, sectionLabel } from '../data/site';
+import { career } from '../data/career';
 
 interface Props {
   lang: Lang;
@@ -7,166 +11,28 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-
-const timeline = [
-  {
-    period: { en: 'Sept 2024 – May 2026', de: 'Sept. 2024 – Mai 2026' },
-    title: { en: 'Software Developer', de: 'Software-Entwickler' },
-    company: 'Digital Rally GmbH',
-    location: { en: 'Plattling, Bavaria · On-site', de: 'Plattling, Bayern · Vor Ort' },
-    type: 'job',
-    current: true,
-    description: {
-      en: [
-        'Full-stack development of responsive web applications with Vue and React — from UI/UX design to backend integration',
-        'Building and managing automated CI pipelines to ensure smooth deployment workflows',
-        'Expanding and improving the existing test infrastructure and software quality assurance',
-        'Introducing unified documentation standards to reduce onboarding time for new and existing projects',
-      ],
-      de: [
-        'Full-Stack-Entwicklung responsiver Webanwendungen mit Vue und React — von UI/UX Design bis zur Backend-Integration',
-        'Aufbau und Verwaltung automatisierter CI-Pipelines zur Sicherstellung eines reibungslosen Ablaufs',
-        'Ausbau und Erweiterung der bestehenden Testinfrastruktur und Sicherstellung der Softwarequalität',
-        'Einführung einheitlicher Dokumentationsrichtlinien zur Reduzierung der Einarbeitungszeit',
-      ],
-    },
-    tags: ['Vue', 'React', 'TypeScript', 'Fullstack', 'Prisma ORM', 'Electron.js', 'CI/CD'],
-  },
-  {
-    period: { en: 'Sept 2022 – Jan 2024', de: 'Sept. 2022 – Jan. 2024' },
-    title: { en: 'IT Vocational School (EDV)', de: 'Staatliche Wirtschaftsschule (EDV)' },
-    company: 'Staatliche Wirtschaftsschule Deggendorf',
-    location: { en: 'Deggendorf, Bavaria', de: 'Deggendorf, Bayern' },
-    type: 'education',
-    current: false,
-    description: {
-      en: [
-        'Vocational IT school alongside employment — broad technical and business foundation',
-        'Programming (Java, Python, general software development), SAP, networking & Linux/Windows administration',
-        'Business informatics (BWL), IT project management and practical application development',
-      ],
-      de: [
-        'Berufsbegleitende EDV-Schule mit breiter technischer und kaufmännischer Grundlage',
-        'Programmierung (Java, Python, allgemeine Softwareentwicklung), SAP, Netzwerktechnik sowie Linux- und Windows-Administration',
-        'Wirtschaftsinformatik (BWL), IT-Projektmanagement und praxisnahe Anwendungsentwicklung',
-      ],
-    },
-    tags: ['Java', 'Python', 'SAP', 'Linux', 'Windows', 'Netzwerktechnik', 'BWL'],
-  },
-  {
-    period: { en: 'Dec 2021 – Jul 2024', de: 'Dez. 2021 – Juli 2024' },
-    title: { en: 'Warehouse Specialist', de: 'Fachlagerist' },
-    company: 'Bauzentrum Otto Zillinger GmbH & Co. KG',
-    location: { en: 'Osterhofen, Bavaria · On-site', de: 'Osterhofen, Bayern · Vor Ort' },
-    type: 'job',
-    current: false,
-    description: {
-      en: ['Full-time position in warehouse logistics and goods management while simultaneously attending IT school.'],
-      de: ['Vollzeitstelle in der Lagerlogistik und Warenwirtschaft, parallel zur berufsbegleitenden IT-Ausbildung.'],
-    },
-    tags: ['Lagerlogistik'],
-  },
-  {
-    period: { en: 'Sept 2017 – Jul 2020', de: 'Sept. 2017 – Juli 2020' },
-    title: { en: 'Apprenticeship · Logistics Specialist', de: 'Ausbildung · Fachkraft für Lagerlogistik' },
-    company: 'HIRSCHVOGEL GmbH & Co. KG',
-    location: { en: 'Bavaria', de: 'Bayern' },
-    type: 'apprenticeship',
-    current: false,
-    description: {
-      en: ['Three-year apprenticeship as a warehouse and logistics specialist — the foundation for my professional career.'],
-      de: ['Dreijährige Ausbildung zur Fachkraft für Lagerlogistik — der Grundstein meiner beruflichen Laufbahn.'],
-    },
-    tags: ['Lagerlogistik', 'Logistik'],
-  },
-];
-
-const typeColors: Record<string, string> = {
-  job: 'text-cyan-400/70 border-cyan-400/20 bg-cyan-400/5',
-  education: 'text-blue-400/70 border-blue-400/20 bg-blue-400/5',
-  apprenticeship: 'text-purple-400/70 border-purple-400/20 bg-purple-400/5',
-};
-
-const typeLabels: Record<string, { en: string; de: string }> = {
-  job: { en: 'Job', de: 'Job' },
-  education: { en: 'Education', de: 'Ausbildung' },
-  apprenticeship: { en: 'Apprenticeship', de: 'Ausbildung' },
-};
+const id = sections.career.id[lang];
 ---
-
-<section class="max-w-5xl mx-auto px-6 py-12 border-t border-white/5" data-reveal>
-  <h2 class="text-xl font-mono font-bold text-white mb-2">
-    <span class="text-cyan-400">&gt;</span> {t('home.career')}
-  </h2>
-  <div class="w-12 h-px bg-cyan-400/30 mb-8"></div>
-
-  <div class="relative">
-    <div class="absolute left-[7px] top-2 bottom-2 w-px bg-white/5 hidden sm:block"></div>
-
-    <div class="space-y-0">
-      {timeline.map((entry, index) => (
-        <div class="flex gap-6 group" style={`animation-delay: ${index * 80}ms`}>
-          <div class="flex-shrink-0 hidden sm:flex flex-col items-center pt-1.5">
-            <div class={`w-3.5 h-3.5 rounded-full border-2 z-10 transition-all ${entry.current ? 'border-cyan-400 bg-cyan-400/30 shadow-[0_0_8px_rgba(34,211,238,0.5)]' : 'border-white/20 bg-[#0d0d0d] group-hover:border-cyan-400/60'}`}></div>
+<section id={id} class="t-blue" aria-labelledby={`h-${id}`}>
+  <SectionHead icon="route" label={sectionLabel('career', lang)} title={t('career.title')} headingId={`h-${id}`} />
+  <p class="intro">{t('career.intro')}</p>
+  <ol class="tl">
+    {career.map((entry) => {
+      // Ohne Startdatum steht "aktuell" in der Zeitspalte, sonst als Etikett am Titel.
+      const badge = entry.current && entry.start ? t('date.current') : entry.badge?.[lang];
+      return (
+        <li class={`t-${entry.tone}`}>
+          <p class="when"><Period start={entry.start} end={entry.end} current={entry.current} lang={lang} variant="timeline" /></p>
+          <div class="body">
+            <h3>{entry.title[lang]}{badge && <Fragment>{' '}<span class="par">{badge}</span></Fragment>}</h3>
+            <p class="org">{entry.org}{entry.location && ` · ${entry.location[lang]}`}</p>
+            {entry.summary && <p>{entry.summary[lang]}</p>}
+            {entry.tags && (
+              <ul class="tags" aria-label={t('stack.label')}>{entry.tags.map((tag) => <li>{tag}</li>)}</ul>
+            )}
           </div>
-
-          <div class="flex-1 pb-8">
-            <div class="flex flex-wrap items-center gap-2 mb-1">
-              <span class="text-xs font-mono text-cyan-400/60">
-                {lang === 'de' ? entry.period.de : entry.period.en}
-              </span>
-              {entry.current && (
-                <span class="text-[10px] font-mono text-cyan-400 border border-cyan-400/30 bg-cyan-400/5 rounded-full px-2 py-0.5 animate-pulse">
-                  {lang === 'de' ? 'Aktuell' : 'Current'}
-                </span>
-              )}
-              <span class={`text-[10px] font-mono border rounded-full px-2 py-0.5 ${typeColors[entry.type]}`}>
-                {lang === 'de' ? typeLabels[entry.type].de : typeLabels[entry.type].en}
-              </span>
-            </div>
-
-            <h3 class="text-sm font-mono font-semibold text-white mb-0.5 group-hover:text-cyan-400 transition-colors">
-              {lang === 'de' ? entry.title.de : entry.title.en}
-            </h3>
-            <p class="text-xs font-mono text-[#555] mb-2">
-              {entry.company}
-              <span class="text-[#3a3a3a] mx-1">·</span>
-              {lang === 'de' ? entry.location.de : entry.location.en}
-            </p>
-
-            <ul class="space-y-1 mb-3">
-              {(lang === 'de' ? entry.description.de : entry.description.en).map(item => (
-                <li class="text-xs text-[#666] leading-relaxed flex gap-2">
-                  <span class="text-cyan-400/30 flex-shrink-0 mt-0.5">›</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div class="flex flex-wrap gap-1.5">
-              {entry.tags.map(tag => (
-                <span class="text-[10px] font-mono text-[#444] bg-white/3 border border-white/6 rounded px-2 py-0.5">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-
-  <div class="mt-2 pt-4 border-t border-white/5">
-    <a
-      href="https://www.linkedin.com/in/bastian-bichler/"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-flex items-center gap-2 text-xs font-mono text-[#444] hover:text-blue-400 transition-colors"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-      </svg>
-      {lang === 'de' ? 'Vollständiges Profil auf LinkedIn' : 'Full profile on LinkedIn'}
-    </a>
-  </div>
+        </li>
+      );
+    })}
+  </ol>
 </section>
